@@ -1,0 +1,36 @@
+{
+  "name": "edop-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "gateway",
+    "services/order",
+    "services/inventory",
+    "services/payment",
+    "services/notification",
+    "services/search",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:gateway": "npm run dev --workspace=gateway",
+    "dev:order": "npm run dev --workspace=services/order",
+    "dev:inventory": "npm run dev --workspace=services/inventory",
+    "dev:payment": "npm run dev --workspace=services/payment",
+    "dev:notification": "npm run dev --workspace=services/notification",
+    "dev:search": "npm run dev --workspace=services/search",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "dev": "concurrently \"npm run dev:gateway\" \"npm run dev:order\" \"npm run dev:inventory\" \"npm run dev:payment\" \"npm run dev:notification\" \"npm run dev:search\" \"npm run dev:frontend\"",
+    "reconcile": "node scripts/reconcile.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "@elastic/elasticsearch": "^9.4.2",
+    "amqplib": "^2.0.1",
+    "dotenv": "^17.4.2",
+    "pg": "^8.21.0",
+    "redis": "^6.0.0"
+  }
+}

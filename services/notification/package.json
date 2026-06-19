@@ -1,0 +1,13 @@
+{
+  "name": "notification-service",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "shared": "*",
+    "express": "^4.19.2",
+    "nodemailer": "^6.9.13"
+  }
+}

@@ -1,0 +1,28 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: 'edop-gateway'
+    static_configs:
+      - targets: ['localhost:8000']
+
+  - job_name: 'edop-order-service'
+    static_configs:
+      - targets: ['localhost:8001']
+
+  - job_name: 'edop-inventory-service'
+    static_configs:
+      - targets: ['localhost:8002']
+
+  - job_name: 'edop-payment-service'
+    static_configs:
+      - targets: ['localhost:8003']
+
+  - job_name: 'edop-notification-service'
+    static_configs:
+      - targets: ['localhost:8004']
+
+  - job_name: 'edop-search-service'
+    static_configs:
+      - targets: ['localhost:8005']
